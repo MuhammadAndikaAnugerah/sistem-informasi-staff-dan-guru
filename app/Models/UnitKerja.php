@@ -10,16 +10,16 @@ class UnitKerja extends Model
     use HasFactory;
 
     protected $table = 'unit_kerja';
-    protected $primaryKey = 'ID_UNIT';
-    public $incrementing = false;
+    protected $primaryKey = 'id_unit';
+    public $incrementing = true;
     protected $keyType = 'int';
     public $timestamps = false;
 
     protected $fillable = [
-        'ID_UNIT',
-        'NAMA_UNIT',
-        'LOKASI',
-        'KETERANGAN',
+        'id_unit',
+        'nama_unit',
+        'lokasi',
+        'keterangan',
     ];
 
     /**
@@ -27,7 +27,7 @@ class UnitKerja extends Model
      */
     public function getRouteKeyName()
     {
-        return 'ID_UNIT';
+        return 'id_unit';
     }
 
     /**
@@ -40,6 +40,6 @@ class UnitKerja extends Model
 
     public function guru()
     {
-        return $this->hasMany(Guru::class, 'ID_UNIT', 'ID_UNIT');
+        return $this->hasMany(Guru::class, 'id_unit', 'id_unit');
     }
 }

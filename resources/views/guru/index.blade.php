@@ -50,17 +50,25 @@
                 </div>
             </div>
 
-            @if (auth()->user()->role === 'admin')
-            <div class="col-lg-6 col-md-6 mb-3">
+            <div class="col-lg-3 col-md-6 mb-3">
                 <div class="card border-0 shadow-sm" style="border-top: 4px solid #0d6efd;">
                     <div class="card-body">
-                        <a href="{{ route('guru.create') }}" class="btn btn-primary btn-lg">
+                        <a href="{{ route('guru.create') }}" class="btn btn-primary btn-lg w-100">
                             <i class="bi bi-plus-circle"></i> Tambah Guru
                         </a>
                     </div>
                 </div>
             </div>
-            @endif
+
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card border-0 shadow-sm" style="border-top: 4px solid #6c757d;">
+                    <div class="card-body">
+                        <a href="{{ route('staff.create') }}" class="btn btn-secondary btn-lg w-100">
+                            <i class="bi bi-plus-circle"></i> Tambah Staff
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Data Table -->
@@ -90,32 +98,32 @@
                                 @foreach ($guruList as $index => $guru)
                                     <tr>
                                         <td><strong>{{ $index + 1 }}</strong></td>
-                                        <td>{{ $guru->NIP }}</td>
-                                        <td>{{ $guru->NAMA }}</td>
+                                        <td>{{ $guru->nip }}</td>
+                                        <td>{{ $guru->nama }}</td>
                                         <td>
                                             @if ($guru->jabatan)
-                                                <span class="badge bg-info">{{ $guru->jabatan->NAMA_JABATAN }}</span>
+                                                <span class="badge bg-info">{{ $guru->jabatan->nama_jabatan }}</span>
                                             @else
                                                 <span class="text-muted">-</span>
                                             @endif
                                         </td>
                                         <td>
                                             @if ($guru->unitKerja)
-                                                {{ $guru->unitKerja->NAMA_UNIT }}
+                                                {{ $guru->unitKerja->nama_unit }}
                                             @else
                                                 <span class="text-muted">-</span>
                                             @endif
                                         </td>
-                                        <td>{{ $guru->NO_HP }}</td>
+                                        <td>{{ $guru->no_hp }}</td>
                                         <td>
-                                            @if ($guru->STATUS === 'Aktif')
-                                                <span class="badge bg-success">{{ $guru->STATUS }}</span>
-                                            @elseif ($guru->STATUS === 'Cuti')
-                                                <span class="badge bg-warning">{{ $guru->STATUS }}</span>
-                                            @elseif ($guru->STATUS === 'Pensiun')
-                                                <span class="badge bg-danger">{{ $guru->STATUS }}</span>
+                                            @if ($guru->status === 'Aktif')
+                                                <span class="badge bg-success">{{ $guru->status }}</span>
+                                            @elseif ($guru->status === 'Cuti')
+                                                <span class="badge bg-warning">{{ $guru->status }}</span>
+                                            @elseif ($guru->status === 'Pensiun')
+                                                <span class="badge bg-danger">{{ $guru->status }}</span>
                                             @else
-                                                <span class="badge bg-secondary">{{ $guru->STATUS }}</span>
+                                                <span class="badge bg-secondary">{{ $guru->status }}</span>
                                             @endif
                                         </td>
                                         <td>
@@ -123,7 +131,7 @@
                                                 <a href="{{ route('guru.edit', $guru) }}" class="btn btn-sm btn-warning" title="Ubah">
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
-                                                <button class="btn btn-sm btn-danger" onclick="deleteData({{ $guru->ID_GURU }})" title="Hapus">
+                                                <button class="btn btn-sm btn-danger" onclick="deleteData({{ $guru->id_guru }})" title="Hapus">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             @else
@@ -144,11 +152,9 @@
                     <div class="text-center py-5">
                         <i class="bi bi-inbox" style="font-size: 48px; color: #ccc;"></i>
                         <p class="text-muted mt-3">Belum ada data Guru. Silakan tambahkan data baru.</p>
-                        @if (auth()->user()->role === 'admin')
-                            <a href="{{ route('guru.create') }}" class="btn btn-primary">
-                                <i class="bi bi-plus-circle"></i> Tambah Guru
-                            </a>
-                        @endif
+                        <a href="{{ route('guru.create') }}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Tambah Guru
+                        </a>
                     </div>
                 @endif
             </div>

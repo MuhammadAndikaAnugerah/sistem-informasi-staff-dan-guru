@@ -10,16 +10,16 @@ class MataPelajaran extends Model
     use HasFactory;
 
     protected $table = 'mata_pelajaran';
-    protected $primaryKey = 'ID_MAPEL';
-    public $incrementing = false;
+    protected $primaryKey = 'id_mapel';
+    public $incrementing = true;
     protected $keyType = 'int';
     public $timestamps = false;
 
     protected $fillable = [
-        'ID_MAPEL',
-        'NAMA_MAPEL',
-        'JUMLAH_JAM',
-        'STATUS',
+        'id_mapel',
+        'nama_mapel',
+        'jumlah_jam',
+        'status',
     ];
 
     /**
@@ -27,7 +27,7 @@ class MataPelajaran extends Model
      */
     public function getRouteKeyName()
     {
-        return 'ID_MAPEL';
+        return 'id_mapel';
     }
 
     /**
@@ -40,6 +40,6 @@ class MataPelajaran extends Model
 
     public function mengajar()
     {
-        return $this->hasMany(Mengajar::class, 'ID_MAPEL', 'ID_MAPEL');
+        return $this->hasMany(Mengajar::class, 'id_mapel', 'id_mapel');
     }
 }

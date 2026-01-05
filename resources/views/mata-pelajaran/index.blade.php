@@ -30,13 +30,11 @@
                 </div>
             </div>
 
-            @if (auth()->user()->role === 'admin')
             <div class="col-lg-3">
                 <a href="{{ route('mata-pelajaran.create') }}" class="btn btn-primary btn-lg w-100 h-100" style="padding: 20px;">
                     <i class="bi bi-plus-circle"></i> Tambah Mapel
                 </a>
             </div>
-            @endif
         </div>
 
         <div class="card border-0 shadow-sm">
@@ -60,15 +58,15 @@
                                 @foreach ($mapelList as $index => $mapel)
                                     <tr>
                                         <td><strong>{{ $index + 1 }}</strong></td>
-                                        <td>{{ $mapel->NAMA_MAPEL }}</td>
+                                        <td>{{ $mapel->nama_mapel }}</td>
                                         <td>
-                                            <span class="badge bg-secondary">{{ $mapel->JUMLAH_JAM }} jam</span>
+                                            <span class="badge bg-secondary">{{ $mapel->jumlah_jam }} jam</span>
                                         </td>
                                         <td>
-                                            @if ($mapel->STATUS === 'Aktif')
-                                                <span class="badge bg-success">{{ $mapel->STATUS }}</span>
+                                            @if ($mapel->status === 'Aktif')
+                                                <span class="badge bg-success">{{ $mapel->status }}</span>
                                             @else
-                                                <span class="badge bg-danger">{{ $mapel->STATUS }}</span>
+                                                <span class="badge bg-danger">{{ $mapel->status }}</span>
                                             @endif
                                         </td>
                                         <td>
@@ -76,7 +74,7 @@
                                                 <a href="{{ route('mata-pelajaran.edit', $mapel) }}" class="btn btn-sm btn-warning">
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
-                                                <button class="btn btn-sm btn-danger" onclick="deleteData({{ $mapel->ID_MAPEL }})">
+                                                <button class="btn btn-sm btn-danger" onclick="deleteData({{ $mapel->id_mapel }})">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             @else

@@ -30,13 +30,11 @@
                 </div>
             </div>
 
-            @if (auth()->user()->role === 'admin')
             <div class="col-lg-3">
                 <a href="{{ route('jabatan.create') }}" class="btn btn-primary btn-lg w-100 h-100" style="padding: 20px;">
                     <i class="bi bi-plus-circle"></i> Tambah Jabatan
                 </a>
             </div>
-            @endif
         </div>
 
         <div class="card border-0 shadow-sm">
@@ -61,14 +59,14 @@
                                 @foreach ($jabatanList as $index => $jabatan)
                                     <tr>
                                         <td><strong>{{ $index + 1 }}</strong></td>
-                                        <td>{{ $jabatan->NAMA_JABATAN }}</td>
-                                        <td><span class="badge bg-secondary">{{ $jabatan->LEVEL }}</span></td>
-                                        <td>{{ $jabatan->KETERANGAN }}</td>
+                                        <td>{{ $jabatan->nama_jabatan }}</td>
+                                        <td><span class="badge bg-secondary">{{ $jabatan->level }}</span></td>
+                                        <td>{{ $jabatan->keterangan }}</td>
                                         <td>
-                                            @if ($jabatan->STATUS === 'Aktif')
-                                                <span class="badge bg-success">{{ $jabatan->STATUS }}</span>
+                                            @if ($jabatan->status === 'Aktif')
+                                                <span class="badge bg-success">{{ $jabatan->status }}</span>
                                             @else
-                                                <span class="badge bg-danger">{{ $jabatan->STATUS }}</span>
+                                                <span class="badge bg-danger">{{ $jabatan->status }}</span>
                                             @endif
                                         </td>
                                         <td>
@@ -76,7 +74,7 @@
                                                 <a href="{{ route('jabatan.edit', $jabatan) }}" class="btn btn-sm btn-warning">
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
-                                                <button class="btn btn-sm btn-danger" onclick="deleteData({{ $jabatan->ID_JABATAN }})">
+                                                <button class="btn btn-sm btn-danger" onclick="deleteData({{ $jabatan->id_jabatan }})">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             @else

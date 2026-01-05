@@ -14,7 +14,7 @@ return new class extends Migration
         // Tabel Jabatan
         if (!Schema::hasTable('jabatan')) {
             Schema::create('jabatan', function (Blueprint $table) {
-                $table->integer('id_jabatan')->primary();
+                $table->increments('id_jabatan');
                 $table->string('nama_jabatan', 35);
                 $table->string('keterangan', 80);
                 $table->string('status', 25);
@@ -25,7 +25,7 @@ return new class extends Migration
         // Tabel Unit Kerja
         if (!Schema::hasTable('unit_kerja')) {
             Schema::create('unit_kerja', function (Blueprint $table) {
-                $table->integer('id_unit')->primary();
+                $table->increments('id_unit');
                 $table->string('nama_unit', 50)->nullable();
                 $table->string('lokasi', 50)->nullable();
                 $table->string('keterangan', 80)->nullable();
@@ -35,9 +35,9 @@ return new class extends Migration
         // Tabel Guru/Staff
         if (!Schema::hasTable('guru')) {
             Schema::create('guru', function (Blueprint $table) {
-                $table->integer('id_guru')->primary();
-                $table->integer('id_jabatan')->nullable();
-                $table->integer('id_unit')->nullable();
+                $table->increments('id_guru');
+                $table->unsignedInteger('id_jabatan')->nullable();
+                $table->unsignedInteger('id_unit')->nullable();
                 $table->string('nip', 30);
                 $table->string('nama', 65);
                 $table->string('status', 25);
@@ -51,7 +51,7 @@ return new class extends Migration
         // Tabel Mata Pelajaran
         if (!Schema::hasTable('mata_pelajaran')) {
             Schema::create('mata_pelajaran', function (Blueprint $table) {
-                $table->integer('id_mapel')->primary();
+                $table->increments('id_mapel');
                 $table->string('nama_mapel', 50)->nullable();
                 $table->integer('jumlah_jam')->nullable();
                 $table->string('status', 25)->nullable();
@@ -61,8 +61,8 @@ return new class extends Migration
         // Tabel Mengajar
         if (!Schema::hasTable('mengajar')) {
             Schema::create('mengajar', function (Blueprint $table) {
-                $table->integer('id_mengajar')->primary();
-                $table->integer('id_mapel')->nullable();
+                $table->increments('id_mengajar');
+                $table->unsignedInteger('id_mapel')->nullable();
                 $table->string('semester', 15)->nullable();
                 $table->string('tahun_ajaran', 15)->nullable();
 
@@ -73,8 +73,8 @@ return new class extends Migration
         // Tabel Melaksanakan (Junction table Guru & Mengajar)
         if (!Schema::hasTable('melaksanakan')) {
             Schema::create('melaksanakan', function (Blueprint $table) {
-                $table->integer('id_mengajar');
-                $table->integer('id_guru');
+                $table->unsignedInteger('id_mengajar');
+                $table->unsignedInteger('id_guru');
 
                 $table->primary(['id_mengajar', 'id_guru']);
                 $table->foreign('id_mengajar')->references('id_mengajar')->on('mengajar')->onDelete('restrict')->onUpdate('restrict');

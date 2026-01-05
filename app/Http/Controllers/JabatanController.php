@@ -21,27 +21,24 @@ class JabatanController extends Controller
     }
 
     public function store(Request $request)
-{
-    $request->validate([
-        'nama_jabatan' => 'required|string|max:35|unique:jabatan,NAMA_JABATAN',
-        'keterangan'   => 'required|string|max:80',
-        'status'       => 'required|in:Aktif,Tidak Aktif',
-        'level'        => 'required|in:Kepala,Wakil,Staf',
-    ]);
+    {
+        $request->validate([
+            'nama_jabatan' => 'required|string|max:35|unique:jabatan,nama_jabatan',
+            'keterangan'   => 'required|string|max:80',
+            'status'       => 'required|in:Aktif,Tidak Aktif',
+            'level'        => 'required|in:Kepala,Wakil,Staf',
+        ]);
 
-    $maxId = Jabatan::max('ID_JABATAN') ?? 0;
+        Jabatan::create([
+            'nama_jabatan' => $request->nama_jabatan,
+            'keterangan'   => $request->keterangan,
+            'status'       => $request->status,
+            'level'        => $request->level,
+        ]);
 
-    Jabatan::create([
-        'ID_JABATAN'   => $maxId + 1,
-        'NAMA_JABATAN' => $request->nama_jabatan,
-        'KETERANGAN'   => $request->keterangan,
-        'STATUS'       => $request->status,
-        'LEVEL'        => $request->level,
-    ]);
-
-    return redirect()->route('jabatan.index')
-        ->with('success', 'Data Jabatan berhasil ditambahkan.');
-}
+        return redirect()->route('jabatan.index')
+            ->with('success', 'Data Jabatan berhasil ditambahkan.');
+    }
 
 
     public function edit(Jabatan $jabatan)
@@ -52,13 +49,18 @@ class JabatanController extends Controller
     public function update(Request $request, Jabatan $jabatan)
     {
         $request->validate([
-            'NAMA_JABATAN' => 'required|string|max:35|unique:jabatan,NAMA_JABATAN,' . $jabatan->ID_JABATAN . ',ID_JABATAN',
-            'KETERANGAN' => 'required|string|max:80',
-            'STATUS' => 'required|in:Aktif,Tidak Aktif',
-            'LEVEL' => 'required|in:Kepala,Wakil,Staf',
+            'nama_jabatan' => 'required|string|max:35|unique:jabatan,nama_jabatan,' . $jabatan->id_jabatan . ',id_jabatan',
+            'keterangan' => 'required|string|max:80',
+            'status' => 'required|in:Aktif,Tidak Aktif',
+            'level' => 'required|in:Kepala,Wakil,Staf',
         ]);
 
-        $jabatan->update($request->all());
+        $jabatan->update([
+            'nama_jabatan' => $request->nama_jabatan,
+            'keterangan' => $request->keterangan,
+            'status' => $request->status,
+            'level' => $request->level,
+        ]);
 
         return redirect()->route('jabatan.index')->with('success', 'Data Jabatan berhasil diperbarui.');
     }

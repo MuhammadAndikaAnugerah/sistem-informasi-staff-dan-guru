@@ -18,18 +18,18 @@
 
                             <div class="mb-3">
                                 <label for="nip" class="form-label"><strong>NIP</strong></label>
-                                <input type="text" class="form-control @error('NIP') is-invalid @enderror"
-                                    id="nip" name="NIP" value="{{ old('NIP') }}" required>
-                                @error('NIP')
+                                <input type="text" class="form-control @error('nip') is-invalid @enderror"
+                                    id="nip" name="nip" value="{{ old('nip') }}" required>
+                                @error('nip')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <div class="mb-3">
                                 <label for="nama" class="form-label"><strong>Nama Guru</strong></label>
-                                <input type="text" class="form-control @error('NAMA') is-invalid @enderror"
-                                    id="nama" name="NAMA" value="{{ old('NAMA') }}" required>
-                                @error('NAMA')
+                                <input type="text" class="form-control @error('nama') is-invalid @enderror"
+                                    id="nama" name="nama" value="{{ old('nama') }}" required>
+                                @error('nama')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
@@ -38,16 +38,16 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="id_jabatan" class="form-label"><strong>Jabatan</strong></label>
-                                        <select class="form-select @error('ID_JABATAN') is-invalid @enderror"
-                                            id="id_jabatan" name="ID_JABATAN">
+                                        <select class="form-select @error('id_jabatan') is-invalid @enderror"
+                                            id="id_jabatan" name="id_jabatan">
                                             <option value="">-- Pilih Jabatan --</option>
                                             @foreach ($jabatanOptions as $jabatan)
-                                                <option value="{{ $jabatan->ID_JABATAN }}"
-                                                    {{ old('ID_JABATAN') == $jabatan->ID_JABATAN ? 'selected' : '' }}>
-                                                    {{ $jabatan->NAMA_JABATAN }}</option>
+                                                <option value="{{ $jabatan->id_jabatan }}"
+                                                    {{ old('id_jabatan') == $jabatan->id_jabatan ? 'selected' : '' }}>
+                                                    {{ $jabatan->nama_jabatan }}</option>
                                             @endforeach
                                         </select>
-                                        @error('ID_JABATAN')
+                                        @error('id_jabatan')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
@@ -56,16 +56,16 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="id_unit" class="form-label"><strong>Unit Kerja</strong></label>
-                                        <select class="form-select @error('ID_UNIT') is-invalid @enderror"
-                                            id="id_unit" name="ID_UNIT">
+                                        <select class="form-select @error('id_unit') is-invalid @enderror"
+                                            id="id_unit" name="id_unit">
                                             <option value="">-- Pilih Unit --</option>
                                             @foreach ($unitOptions as $unit)
-                                                <option value="{{ $unit->ID_UNIT }}"
-                                                    {{ old('ID_UNIT') == $unit->ID_UNIT ? 'selected' : '' }}>
-                                                    {{ $unit->NAMA_UNIT }}</option>
+                                                <option value="{{ $unit->id_unit }}"
+                                                    {{ old('id_unit') == $unit->id_unit ? 'selected' : '' }}>
+                                                    {{ $unit->nama_unit }}</option>
                                             @endforeach
                                         </select>
-                                        @error('ID_UNIT')
+                                        @error('id_unit')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
@@ -76,9 +76,9 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="no_hp" class="form-label"><strong>No HP</strong></label>
-                                        <input type="text" class="form-control @error('NO_HP') is-invalid @enderror"
-                                            id="no_hp" name="NO_HP" value="{{ old('NO_HP') }}" required>
-                                        @error('NO_HP')
+                                        <input type="text" class="form-control @error('no_hp') is-invalid @enderror"
+                                            id="no_hp" name="no_hp" value="{{ old('no_hp') }}" required>
+                                        @error('no_hp')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
@@ -87,17 +87,17 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="status" class="form-label"><strong>Status</strong></label>
-                                        <select class="form-select @error('STATUS') is-invalid @enderror"
-                                            id="status" name="STATUS" required>
+                                        <select class="form-select @error('status') is-invalid @enderror"
+                                            id="status" name="status" required>
                                             <option value="">-- Pilih Status --</option>
-                                            <option value="Aktif" {{ old('STATUS') == 'Aktif' ? 'selected' : '' }}>Aktif</option>
-                                            <option value="PNS" {{ old('STATUS') == 'PNS' ? 'selected' : '' }}>PNS</option>
-                                            <option value="Honor" {{ old('STATUS') == 'Honor' ? 'selected' : '' }}>Honor</option>
-                                            <option value="Tidak Aktif" {{ old('STATUS') == 'Tidak Aktif' ? 'selected' : '' }}>Tidak Aktif</option>
-                                            <option value="Cuti" {{ old('STATUS') == 'Cuti' ? 'selected' : '' }}>Cuti</option>
-                                            <option value="Pensiun" {{ old('STATUS') == 'Pensiun' ? 'selected' : '' }}>Pensiun</option>
+                                            <option value="Aktif" {{ old('status') == 'Aktif' ? 'selected' : '' }}>Aktif</option>
+                                            <option value="PNS" {{ old('status') == 'PNS' ? 'selected' : '' }}>PNS</option>
+                                            <option value="Honor" {{ old('status') == 'Honor' ? 'selected' : '' }}>Honor</option>
+                                            <option value="Tidak Aktif" {{ old('status') == 'Tidak Aktif' ? 'selected' : '' }}>Tidak Aktif</option>
+                                            <option value="Cuti" {{ old('status') == 'Cuti' ? 'selected' : '' }}>Cuti</option>
+                                            <option value="Pensiun" {{ old('status') == 'Pensiun' ? 'selected' : '' }}>Pensiun</option>
                                         </select>
-                                        @error('STATUS')
+                                        @error('status')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>

@@ -13,8 +13,8 @@ class GuruController extends Controller
     {
         $guruList = Guru::with(['jabatan', 'unitKerja'])->paginate(10);
         $totalGuru = Guru::count();
-        $guruAktif = Guru::where('STATUS', 'Aktif')->count();
-        $jabatanOptions = Jabatan::where('STATUS', 'Aktif')->get();
+        $guruAktif = Guru::where('status', 'Aktif')->count();
+        $jabatanOptions = Jabatan::where('status', 'Aktif')->get();
         $unitOptions = UnitKerja::all();
 
         return view('guru.index', compact('guruList', 'totalGuru', 'guruAktif', 'jabatanOptions', 'unitOptions'));
@@ -22,36 +22,58 @@ class GuruController extends Controller
 
     public function create()
     {
-        $jabatanOptions = Jabatan::where('STATUS', 'Aktif')->get();
-        $unitOptions = UnitKerja::all();
+        // Default to guru
+        return $this->createGuru();
+    }
 
-        return view('guru.create', compact('jabatanOptions', 'unitOptions'));
+    public function createGuru()
+    {
+        $jabatanOptions = Jabatan::where('status', 'Aktif')->get();
+        $unitOptions = UnitKerja::all();
+        $type = 'guru';
+
+        return view('guru.create', compact('jabatanOptions', 'unitOptions', 'type'));
+    }
+
+    public function createStaff()
+    {
+        $jabatanOptions = Jabatan::where('status', 'Aktif')->get();
+        $unitOptions = UnitKerja::all();
+        $type = 'staff';
+
+        return view('guru.create-staff', compact('jabatanOptions', 'unitOptions', 'type'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'NIP' => 'required|string|max:30|unique:guru,NIP',
-            'NAMA' => 'required|string|max:65',
-            'ID_JABATAN' => 'nullable|exists:jabatan,ID_JABATAN',
-            'ID_UNIT' => 'nullable|exists:unit_kerja,ID_UNIT',
-            'STATUS' => 'required|in:Aktif,Tidak Aktif,Cuti,Pensiun,PNS,Honor',
-            'NO_HP' => 'required|string|max:20',
+            'nip' => 'required|string|max:30|unique:guru,nip',
+            'nama' => 'required|string|max:65',
+            'id_jabatan' => 'nullable|exists:jabatan,id_jabatan',
+            'id_unit' => 'nullable|exists:unit_kerja,id_unit',
+            'status' => 'required|in:Aktif,Tidak Aktif,Cuti,Pensiun,PNS,Honor',
+            'no_hp' => 'required|string|max:20',
         ]);
 
-        $data = $request->all();
-        // Auto-generate ID_GURU
-        $maxId = Guru::max('ID_GURU') ?? 100;
-        $data['ID_GURU'] = $maxId + 1;
+        // Auto-generate id_guru
+        $maxId = Guru::max('id_guru') ?? 100;
 
-        Guru::create($data);
+        Guru::create([
+            'id_guru' => $maxId + 1,
+            'nip' => $request->nip,
+            'nama' => $request->nama,
+            'id_jabatan' => $request->id_jabatan,
+            'id_unit' => $request->id_unit,
+            'status' => $request->status,
+            'no_hp' => $request->no_hp,
+        ]);
 
         return redirect()->route('guru.index')->with('success', 'Data Guru berhasil ditambahkan.');
     }
 
     public function edit(Guru $guru)
     {
-        $jabatanOptions = Jabatan::where('STATUS', 'Aktif')->get();
+        $jabatanOptions = Jabatan::where('status', 'Aktif')->get();
         $unitOptions = UnitKerja::all();
 
         return view('guru.edit', compact('guru', 'jabatanOptions', 'unitOptions'));
@@ -60,17 +82,51 @@ class GuruController extends Controller
     public function update(Request $request, Guru $guru)
     {
         $request->validate([
-            'NIP' => 'required|string|max:30|unique:guru,NIP,' . $guru->ID_GURU . ',ID_GURU',
-            'NAMA' => 'required|string|max:65',
-            'ID_JABATAN' => 'nullable|exists:jabatan,ID_JABATAN',
-            'ID_UNIT' => 'nullable|exists:unit_kerja,ID_UNIT',
-            'STATUS' => 'required|in:Aktif,Tidak Aktif,Cuti,Pensiun,PNS,Honor',
-            'NO_HP' => 'required|string|max:20',
+            'nip' => 'required|string|max:30|unique:guru,nip,' . $guru->id_guru . ',id_guru',
+            'nama' => 'required|string|max:65',
+            'id_jabatan' => 'nullable|exists:jabatan,id_jabatan',
+            'id_unit' => 'nullable|exists:unit_kerja,id_unit',
+            'status' => 'required|in:Aktif,Tidak Aktif,Cuti,Pensiun,PNS,Honor',
+            'no_hp' => 'required|string|max:20',
         ]);
 
-        $guru->update($request->all());
+        $guru->update([
+            'nip' => $request->nip,
+            'nama' => $request->nama,
+            'id_jabatan' => $request->id_jabatan,
+            'id_unit' => $request->id_unit,
+            'status' => $request->status,
+            'no_hp' => $request->no_hp,
+        ]);
 
         return redirect()->route('guru.index')->with('success', 'Data Guru berhasil diperbarui.');
+    }
+
+    public function storeStaff(Request $request)
+    {
+        $request->validate([
+            'nip' => 'required|string|max:30|unique:guru,nip',
+            'nama' => 'required|string|max:65',
+            'id_jabatan' => 'nullable|exists:jabatan,id_jabatan',
+            'id_unit' => 'nullable|exists:unit_kerja,id_unit',
+            'status' => 'required|in:Aktif,Tidak Aktif,Cuti,Pensiun,PNS,Honor',
+            'no_hp' => 'required|string|max:20',
+        ]);
+
+        // Auto-generate id_guru
+        $maxId = Guru::max('id_guru') ?? 100;
+
+        Guru::create([
+            'id_guru' => $maxId + 1,
+            'nip' => $request->nip,
+            'nama' => $request->nama,
+            'id_jabatan' => $request->id_jabatan,
+            'id_unit' => $request->id_unit,
+            'status' => $request->status,
+            'no_hp' => $request->no_hp,
+        ]);
+
+        return redirect()->route('guru.index')->with('success', 'Data Staff berhasil ditambahkan.');
     }
 
     public function destroy(Guru $guru)

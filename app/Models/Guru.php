@@ -10,19 +10,19 @@ class Guru extends Model
     use HasFactory;
 
     protected $table = 'guru';
-    protected $primaryKey = 'ID_GURU';
-    public $incrementing = false;
+    protected $primaryKey = 'id_guru';
+    public $incrementing = true;
     protected $keyType = 'int';
     public $timestamps = false;
 
     protected $fillable = [
-        'ID_GURU',
-        'NIP',
-        'NAMA',
-        'ID_JABATAN',
-        'ID_UNIT',
-        'STATUS',
-        'NO_HP',
+        'id_guru',
+        'nip',
+        'nama',
+        'id_jabatan',
+        'id_unit',
+        'status',
+        'no_hp',
     ];
 
     /**
@@ -30,7 +30,7 @@ class Guru extends Model
      */
     public function getRouteKeyName()
     {
-        return 'ID_GURU';
+        return 'id_guru';
     }
 
     /**
@@ -43,17 +43,17 @@ class Guru extends Model
 
     public function jabatan()
     {
-        return $this->belongsTo(Jabatan::class, 'ID_JABATAN', 'ID_JABATAN');
+        return $this->belongsTo(Jabatan::class, 'id_jabatan', 'id_jabatan');
     }
 
     public function unitKerja()
     {
-        return $this->belongsTo(UnitKerja::class, 'ID_UNIT', 'ID_UNIT');
+        return $this->belongsTo(UnitKerja::class, 'id_unit', 'id_unit');
     }
 
     public function melaksanakan()
     {
-        return $this->belongsToMany(Mengajar::class, 'melaksanakan', 'ID_GURU', 'ID_MENGAJAR');
+        return $this->belongsToMany(Mengajar::class, 'melaksanakan', 'id_guru', 'id_mengajar');
     }
 }
 

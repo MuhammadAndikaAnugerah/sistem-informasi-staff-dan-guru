@@ -30,13 +30,11 @@
                 </div>
             </div>
 
-            @if (auth()->user()->role === 'admin')
             <div class="col-lg-3">
                 <a href="{{ route('unit-kerja.create') }}" class="btn btn-primary btn-lg w-100 h-100" style="padding: 20px;">
                     <i class="bi bi-plus-circle"></i> Tambah Unit
                 </a>
             </div>
-            @endif
         </div>
 
         <div class="card border-0 shadow-sm">
@@ -60,15 +58,15 @@
                                 @foreach ($unitList as $index => $unit)
                                     <tr>
                                         <td><strong>{{ $index + 1 }}</strong></td>
-                                        <td>{{ $unit->NAMA_UNIT }}</td>
-                                        <td>{{ $unit->LOKASI }}</td>
-                                        <td>{{ $unit->KETERANGAN ?? '-' }}</td>
+                                        <td>{{ $unit->nama_unit }}</td>
+                                        <td>{{ $unit->lokasi }}</td>
+                                        <td>{{ $unit->keterangan ?? '-' }}</td>
                                         <td>
                                             @if (auth()->user()->role === 'admin')
                                                 <a href="{{ route('unit-kerja.edit', $unit) }}" class="btn btn-sm btn-warning">
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
-                                                <button class="btn btn-sm btn-danger" onclick="deleteData({{ $unit->ID_UNIT }})">
+                                                <button class="btn btn-sm btn-danger" onclick="deleteData({{ $unit->id_unit }})">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             @else

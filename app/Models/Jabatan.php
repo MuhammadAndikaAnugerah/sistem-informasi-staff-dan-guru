@@ -10,17 +10,17 @@ class Jabatan extends Model
     use HasFactory;
 
     protected $table = 'jabatan';
-    protected $primaryKey = 'ID_JABATAN';
-    public $incrementing = false;
+    protected $primaryKey = 'id_jabatan';
+    public $incrementing = true;
     protected $keyType = 'int';
     public $timestamps = false;
 
     protected $fillable = [
-        'ID_JABATAN',
-        'NAMA_JABATAN',
-        'KETERANGAN',
-        'STATUS',
-        'LEVEL',
+        'id_jabatan',
+        'nama_jabatan',
+        'keterangan',
+        'status',
+        'level',
     ];
 
     /**
@@ -28,7 +28,7 @@ class Jabatan extends Model
      */
     public function getRouteKeyName()
     {
-        return 'ID_JABATAN';
+        return 'id_jabatan';
     }
 
     /**
@@ -41,6 +41,6 @@ class Jabatan extends Model
 
     public function guru()
     {
-        return $this->hasMany(Guru::class, 'ID_JABATAN', 'ID_JABATAN');
+        return $this->hasMany(Guru::class, 'id_jabatan', 'id_jabatan');
     }
 }

@@ -24,20 +24,16 @@ class UnitKerjaController extends Controller
     {
         // VALIDASI (PAKAI LOWERCASE SESUAI FORM)
         $request->validate([
-            'nama_unit'  => 'required|string|max:50|unique:unit_kerja,NAMA_UNIT',
+            'nama_unit'  => 'required|string|max:50|unique:unit_kerja,nama_unit',
             'lokasi'     => 'required|string|max:50',
             'keterangan' => 'nullable|string|max:80',
         ]);
 
-        // GENERATE ID MANUAL
-        $maxId = UnitKerja::max('ID_UNIT') ?? 0;
-
         // SIMPAN DATA (MAPPING KE KOLOM DATABASE)
         UnitKerja::create([
-            'ID_UNIT'    => $maxId + 1,
-            'NAMA_UNIT'  => $request->nama_unit,
-            'LOKASI'     => $request->lokasi,
-            'KETERANGAN' => $request->keterangan,
+            'nama_unit'  => $request->nama_unit,
+            'lokasi'     => $request->lokasi,
+            'keterangan' => $request->keterangan,
         ]);
 
         return redirect()->route('unit-kerja.index')
@@ -53,16 +49,16 @@ class UnitKerjaController extends Controller
     {
         // VALIDASI
         $request->validate([
-            'nama_unit'  => 'required|string|max:50|unique:unit_kerja,NAMA_UNIT,' . $unitKerja->ID_UNIT . ',ID_UNIT',
+            'nama_unit'  => 'required|string|max:50|unique:unit_kerja,nama_unit,' . $unitKerja->id_unit . ',id_unit',
             'lokasi'     => 'required|string|max:50',
             'keterangan' => 'nullable|string|max:80',
         ]);
 
         // UPDATE DATA
         $unitKerja->update([
-            'NAMA_UNIT'  => $request->nama_unit,
-            'LOKASI'     => $request->lokasi,
-            'KETERANGAN' => $request->keterangan,
+            'nama_unit'  => $request->nama_unit,
+            'lokasi'     => $request->lokasi,
+            'keterangan' => $request->keterangan,
         ]);
 
         return redirect()->route('unit-kerja.index')
